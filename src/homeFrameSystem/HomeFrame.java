@@ -1,6 +1,7 @@
 package homeFrameSystem;
 
 import financeFrameSystem.FinanceFrame;
+import financeFrameSystem.ReportFrame;
 import stockFrameSystem.StockFrame;
 
 import javax.swing.*;
@@ -33,8 +34,6 @@ public class HomeFrame extends JFrame {
                 "Gerenciar receitas e despesas");
         JButton stockButton = createMenuButton("Controle de Estoque",
                 "Gerenciar produtos e insumos");
-        JButton reportsButton = createMenuButton("Relatórios",
-                "Visualizar relatórios gerenciais");
         JButton exitButton = createMenuButton("Sair",
                 "Sair do sistema");
 
@@ -48,12 +47,6 @@ public class HomeFrame extends JFrame {
             dispose();
         });
 
-        reportsButton.addActionListener(e -> {
-            JOptionPane.showMessageDialog(this,
-                    "Funcionalidade em desenvolvimento!",
-                    "Relatórios", JOptionPane.INFORMATION_MESSAGE);
-        });
-
         exitButton.addActionListener(e -> {
             int confirm = JOptionPane.showConfirmDialog(this,
                     "Deseja realmente sair?", "Confirmar",
@@ -65,7 +58,6 @@ public class HomeFrame extends JFrame {
 
         buttonsPanel.add(financeButton);
         buttonsPanel.add(stockButton);
-        buttonsPanel.add(reportsButton);
         buttonsPanel.add(exitButton);
 
         panel.add(buttonsPanel, BorderLayout.CENTER);

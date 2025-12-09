@@ -36,6 +36,13 @@ public class FinanceFrame extends JFrame {
         titleLabel.setFont(new Font("Arial", Font.BOLD, 20));
         topPanel.add(titleLabel, BorderLayout.WEST);
 
+        JButton reportButton = new JButton("Relatórios");
+        reportButton.addActionListener(e -> {
+            new ReportFrame(transacoes).setVisible(true);
+        });
+        topPanel.add(reportButton);
+
+
         JButton backButton = new JButton("← Voltar");
         backButton.addActionListener(e -> {
             new HomeFrame().setVisible(true);
@@ -46,16 +53,17 @@ public class FinanceFrame extends JFrame {
         mainPanel.add(topPanel, BorderLayout.NORTH);
 
         // Painel de saldo
-        JPanel balancePanel = new JPanel();
         JPanel saldoPanel = new JPanel();
         saldoPanel.setBackground(new Color(76, 175, 80));
         saldoPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
-        saldoPanel = new JPanel(Boolean.parseBoolean("Saldo Atual: R$ 0,00"));
-
+        balanceLabel = new JLabel("Saldo Atual: R$ 0,00");
         balanceLabel.setFont(new Font("Arial", Font.BOLD, 18));
-        saldoPanel.setForeground(Color.WHITE);
-        saldoPanel.add(saldoPanel);
-        mainPanel.add(saldoPanel, BorderLayout.NORTH);
+        balanceLabel.setForeground(Color.WHITE);
+
+        saldoPanel.add(balanceLabel);
+
+        mainPanel.add(saldoPanel, BorderLayout.CENTER);
+
 
         // Tabela
         String[] columns = {"Data", "Tipo", "Descrição", "Valor"};
